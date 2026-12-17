@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import com.eventra.controller.Icon?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:id="catalogDrawer" styleClass="scrim"
+           fx:controller="com.eventra.controller.CatalogFormController">
+    <VBox fx:id="panel" StackPane.alignment="CENTER_RIGHT" styleClass="drawer,contact-drawer,record-drawer" minHeight="0">
+        <HBox styleClass="drawer-header" alignment="CENTER_LEFT" minHeight="-Infinity">
+            <Label fx:id="recordTitle" styleClass="heading"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="closeRecord" styleClass="small-button" onAction="#close" accessibleText="Close form">
+                <graphic><Icon name="close"/></graphic>
+            </Button>
+        </HBox>
+        <StackPane VBox.vgrow="ALWAYS" minHeight="0">
+            <ScrollPane fx:id="recordScroll" fitToWidth="true" hbarPolicy="NEVER" focusTraversable="false">
+                <VBox fx:id="recordFields" styleClass="fields" minWidth="0">
+                    <VBox styleClass="field">
+                        <Label fx:id="recordLabel"/>
+                        <TextField fx:id="recordName" accessibleText="Name, required"/>
+                        <Label fx:id="recordNameError" styleClass="field-error"/>
+                    </VBox>
+                    <VBox fx:id="addressBox" styleClass="field">
+                        <Label text="Address"/>
+                        <TextArea fx:id="addressInput" wrapText="true" promptText="Building, street or campus" accessibleText="Address, required"/>
+                        <Label fx:id="addressError" styleClass="field-error"/>
+                    </VBox>
+                    <VBox fx:id="cityBox" styleClass="field">
+                        <Label text="City"/>
+                        <TextField fx:id="cityInput" promptText="Enter city" accessibleText="City, required"/>
+                        <Label fx:id="cityError" styleClass="field-error"/>
+                    </VBox>
+                    <VBox fx:id="seatsBox" styleClass="field">
+                        <Label text="Maximum capacity"/>
+                        <TextField fx:id="seatsInput" promptText="Number of seats" accessibleText="Maximum capacity, required"/>
+                        <Label fx:id="seatsError" styleClass="field-error"/>
+                    </VBox>
+                    <VBox fx:id="descriptionBox" styleClass="field">
+                        <HBox alignment="CENTER_LEFT" spacing="6">
+                            <Label text="Description"/><Label text="Optional" styleClass="helper"/>
+                            <Region HBox.hgrow="ALWAYS"/><Label fx:id="characterCount" styleClass="helper" text="0 / 250"/>
+                        </HBox>
+                        <TextArea fx:id="recordDescription" wrapText="true" promptText="What kinds of events belong here?" accessibleText="Description, optional"/>
+                        <Label fx:id="recordDescriptionError" styleClass="field-error"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+            <VBox fx:id="recordState" alignment="CENTER" styleClass="state">
+                <ProgressIndicator fx:id="progress" maxWidth="26" maxHeight="26"/>
+                <Label fx:id="loadMessage" styleClass="metadata"/>
+                <Button fx:id="retryRecord" text="Retry" onAction="#load" styleClass="secondary-button"/>
+            </VBox>
+        </StackPane>
+        <VBox styleClass="drawer-footer" minHeight="-Infinity">
+            <Label fx:id="recordError" styleClass="field-error"/>
+            <HBox alignment="CENTER_RIGHT" styleClass="form-actions">
+                <Button fx:id="cancelRecord" text="Cancel" styleClass="secondary-button" onAction="#close"/>
+                <Button fx:id="saveRecord" styleClass="primary" onAction="#save"/>
+            </HBox>
+        </VBox>
+    </VBox>
+    <StackPane fx:id="confirmation" visible="false" managed="false"/>
+</StackPane>

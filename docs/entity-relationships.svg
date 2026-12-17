@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 563" width="1080" height="563" role="img" aria-labelledby="title desc">
+<title id="title">Eventra persistent entities</title>
+<desc id="desc">Venue and Category each associate one to many with Event. Event and Attendee each associate one to many with Registration.</desc>
+<rect width="1080" height="563" fill="#fff"/>
+<g font-family="Arial, sans-serif" fill="#182424">
+<text x="22" y="38" font-weight="700" font-size="23">Eventra persistent entities</text>
+<g fill="none" stroke="#0F766E" stroke-width="2">
+<path d="M320 162 H380 M320 415 H350 V345 H380 M678 162 H738 M887 249 V318"/>
+</g>
+<g fill="#0F766E" font-size="14" font-weight="700">
+<text x="327" y="153">1</text><text x="344" y="153">0..*</text>
+<text x="327" y="406">1</text><text x="353" y="335">0..*</text>
+<text x="685" y="153">1</text><text x="702" y="153">0..*</text>
+<text x="896" y="270">0..*</text><text x="896" y="310">1</text>
+</g>
+<g transform="translate(22 62)">
+<rect width="298" height="187" rx="7" fill="#fff" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M1 40H297" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M8 1H290Q297 1 297 8V39H1V8Q1 1 8 1Z" fill="#E6F5F2"/>
+<text x="15" y="26" fill="#0F766E" font-size="18" font-weight="700">Venue</text>
+<text x="15" y="62" font-size="15"><tspan x="15" dy="0">id: Long · PK</tspan><tspan x="15" dy="21">name: String</tspan><tspan x="15" dy="21">address: String</tspan><tspan x="15" dy="21">city: String</tspan><tspan x="15" dy="21">capacity: int</tspan><tspan x="15" dy="21">events: List&lt;Event&gt;</tspan></text>
+</g>
+<g transform="translate(22 318)">
+<rect width="298" height="145" rx="7" fill="#fff" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M1 40H297" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M8 1H290Q297 1 297 8V39H1V8Q1 1 8 1Z" fill="#E6F5F2"/>
+<text x="15" y="26" fill="#0F766E" font-size="18" font-weight="700">Category</text>
+<text x="15" y="62" font-size="15"><tspan x="15" dy="0">id: Long · PK</tspan><tspan x="15" dy="21">name: String</tspan><tspan x="15" dy="21">description: String</tspan><tspan x="15" dy="21">events: List&lt;Event&gt;</tspan></text>
+</g>
+<g transform="translate(380 62)">
+<rect width="298" height="292" rx="7" fill="#fff" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M1 40H297" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M8 1H290Q297 1 297 8V39H1V8Q1 1 8 1Z" fill="#E6F5F2"/>
+<text x="15" y="26" fill="#0F766E" font-size="18" font-weight="700">Event</text>
+<text x="15" y="62" font-size="15"><tspan x="15" dy="0">id: Long · PK</tspan><tspan x="15" dy="21">title: String</tspan><tspan x="15" dy="21">description: String</tspan><tspan x="15" dy="21">startDateTime: LocalDateTime</tspan><tspan x="15" dy="21">endDateTime: LocalDateTime</tspan><tspan x="15" dy="21">capacity: int</tspan><tspan x="15" dy="21">createdAt: LocalDateTime</tspan><tspan x="15" dy="21">status: EventStatus</tspan><tspan x="15" dy="21">venue: Venue</tspan><tspan x="15" dy="21">category: Category</tspan><tspan x="15" dy="21">registrations: List&lt;Registration&gt;</tspan></text>
+</g>
+<g transform="translate(738 62)">
+<rect width="298" height="187" rx="7" fill="#fff" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M1 40H297" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M8 1H290Q297 1 297 8V39H1V8Q1 1 8 1Z" fill="#E6F5F2"/>
+<text x="15" y="26" fill="#0F766E" font-size="18" font-weight="700">Registration</text>
+<text x="15" y="62" font-size="15"><tspan x="15" dy="0">id: Long · PK</tspan><tspan x="15" dy="21">event: Event</tspan><tspan x="15" dy="21">attendee: Attendee</tspan><tspan x="15" dy="21">registeredAt: LocalDateTime</tspan><tspan x="15" dy="21">cancelledAt: LocalDateTime</tspan><tspan x="15" dy="21">status: RegistrationStatus</tspan></text>
+</g>
+<g transform="translate(738 318)">
+<rect width="298" height="187" rx="7" fill="#fff" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M1 40H297" stroke="#0F766E" stroke-width="1.5"/>
+<path d="M8 1H290Q297 1 297 8V39H1V8Q1 1 8 1Z" fill="#E6F5F2"/>
+<text x="15" y="26" fill="#0F766E" font-size="18" font-weight="700">Attendee</text>
+<text x="15" y="62" font-size="15"><tspan x="15" dy="0">id: Long · PK</tspan><tspan x="15" dy="21">fullName: String</tspan><tspan x="15" dy="21">email: String</tspan><tspan x="15" dy="21">phone: String</tspan><tspan x="15" dy="21">createdAt: LocalDateTime</tspan><tspan x="15" dy="21">registrations: List&lt;Registration&gt;</tspan></text>
+</g>
+<text x="22" y="540" fill="#5D6D6D" font-size="14">PK = generated primary key. Reference and collection types are shown as declared in Java.</text>
+</g></svg>

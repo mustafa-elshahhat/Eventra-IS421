@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import com.eventra.controller.Icon?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.eventra.controller.CatalogController"
+           fx:id="catalogRoot" styleClass="management" minWidth="0" minHeight="0">
+    <VBox fx:id="directory" minWidth="0" minHeight="0">
+        <HBox styleClass="page-header" minHeight="-Infinity" alignment="CENTER_LEFT">
+            <Label fx:id="catalogTitle" styleClass="page-title"/>
+            <Label fx:id="resultCount" styleClass="result-count"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="refreshButton" styleClass="tool-button" accessibleText="Refresh list" onAction="#refresh">
+                <graphic><Icon name="refresh"/></graphic>
+                <tooltip><Tooltip text="Refresh attendees (F5)"/></tooltip>
+            </Button>
+            <Button fx:id="checkAvailability" text="Check availability" styleClass="secondary-button" onAction="#availability">
+                <graphic><Icon name="calendar"/></graphic>
+            </Button>
+            <Button fx:id="addRecord" styleClass="primary">
+                <graphic><Icon name="plus"/></graphic>
+            </Button>
+        </HBox>
+        <VBox styleClass="management-body" VBox.vgrow="ALWAYS" minHeight="0">
+            <FlowPane fx:id="toolbar" styleClass="filters,catalog-filters" minHeight="-Infinity" alignment="CENTER_LEFT">
+                <HBox styleClass="search-box" fx:id="searchBox" alignment="CENTER_LEFT" prefWidth="370">
+                    <Icon name="search"/>
+                    <TextField fx:id="search" promptText="Search" accessibleText="Search"
+                               HBox.hgrow="ALWAYS" minWidth="0"/>
+                    <Button fx:id="clearSearch" styleClass="small-button" accessibleText="Clear search" onAction="#clearSearch">
+                        <graphic><Icon name="close"/></graphic>
+                        <tooltip><Tooltip text="Clear search"/></tooltip>
+                    </Button>
+                </HBox>
+                <ComboBox fx:id="scope" styleClass="filter"/>
+                <HBox fx:id="capacityBox" styleClass="search-box" alignment="CENTER_LEFT">
+                    <Label text="Min. seats" styleClass="metadata" minWidth="-Infinity" mouseTransparent="true"/>
+                    <TextField fx:id="minCapacity" promptText="Any" accessibleText="Minimum required capacity" HBox.hgrow="ALWAYS" minWidth="0"/>
+                </HBox>
+                <Button fx:id="clear" text="Clear filters" styleClass="link,clear-all" onAction="#reset"/>
+            </FlowPane>
+            <HBox fx:id="availabilityBar" styleClass="chips" alignment="CENTER_LEFT" spacing="12" visible="false" managed="false">
+                <Button fx:id="slotChip" styleClass="chip" contentDisplay="RIGHT" onAction="#clearSlot"><graphic><Icon name="close"/></graphic></Button>
+                <Button text="Change schedule" styleClass="link" onAction="#availability"/>
+            </HBox>
+            <StackPane VBox.vgrow="ALWAYS" minHeight="0" minWidth="0">
+                <TableView fx:id="catalogTable" styleClass="management-table,people-table" minWidth="0" minHeight="0" accessibleHelp="Enter opens details. Shift+F10 opens actions.">
+                    <columns>
+                        <TableColumn fx:id="nameColumn"/>
+                        <TableColumn fx:id="cityColumn" text="City"/>
+                        <TableColumn fx:id="textColumn"/>
+                        <TableColumn fx:id="capacityColumn" text="Capacity"/>
+                        <TableColumn fx:id="countColumn" text="Events"/>
+                        <TableColumn fx:id="upcomingColumn" text="Upcoming"/>
+                        <TableColumn fx:id="actionsColumn" text="Actions" sortable="false"/>
+                    </columns>
+                </TableView>
+                <VBox fx:id="state" alignment="CENTER" styleClass="results-state">
+                    <ProgressIndicator fx:id="spinner" maxWidth="28" maxHeight="28"/>
+                    <Icon fx:id="stateIcon" name="calendar"/>
+                    <Label fx:id="message" styleClass="empty-title"/>
+                    <Label fx:id="hint" styleClass="caption" wrapText="true"/>
+                    <Button fx:id="recover" styleClass="secondary-button"/>
+                </VBox>
+            </StackPane>
+            <HBox fx:id="footer" styleClass="pagination-bar" alignment="CENTER_LEFT" minHeight="-Infinity">
+                <Label fx:id="rangeLabel"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Rows per page" styleClass="rows-label"/>
+                <ComboBox fx:id="pageSize" accessibleText="Rows per page"/>
+                <Button fx:id="previous" onAction="#previousPage" styleClass="tool-button" accessibleText="Previous page">
+                    <graphic><Icon name="back"/></graphic><tooltip><Tooltip text="Previous page"/></tooltip>
+                </Button>
+                <Label fx:id="pageNumber"/>
+                <Button fx:id="next" onAction="#nextPage" styleClass="tool-button" accessibleText="Next page">
+                    <graphic><Icon name="chevron-right"/></graphic><tooltip><Tooltip text="Next page"/></tooltip>
+                </Button>
+            </HBox>
+        </VBox>
+    </VBox>
+</StackPane>

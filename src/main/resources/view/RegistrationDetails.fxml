@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import com.eventra.controller.Icon?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.eventra.controller.RegistrationDetailsController"
+      fx:id="bookingPage" styleClass="management" minHeight="0" minWidth="0">
+    <HBox styleClass="details-nav" alignment="CENTER_LEFT" minHeight="-Infinity">
+        <Button fx:id="bookingBack" styleClass="link"><graphic><Icon name="back"/></graphic></Button>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="deleteBooking" styleClass="quiet"/>
+        <Button fx:id="cancelBooking" styleClass="secondary-button" text="Cancel registration"/>
+        <Button fx:id="restoreBooking" styleClass="primary" text="Reactivate registration"/>
+    </HBox>
+    <StackPane VBox.vgrow="ALWAYS" minHeight="0">
+        <ScrollPane fx:id="bookingScroll" fitToWidth="true" hbarPolicy="NEVER">
+            <VBox styleClass="details-body,booking-body" minWidth="0">
+                <HBox fx:id="bookingHeading" alignment="CENTER_LEFT" styleClass="detail-labels">
+                    <Label fx:id="bookingId" styleClass="page-title"/>
+                </HBox>
+                <FlowPane styleClass="contacts">
+                    <Label fx:id="created" styleClass="metadata"/>
+                    <Label fx:id="cancelledOn" styleClass="metadata"/>
+                </FlowPane>
+                <GridPane styleClass="overview">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="45"/><ColumnConstraints percentWidth="55"/>
+                    </columnConstraints>
+                    <VBox styleClass="schedule-panel" minWidth="0">
+                        <Label text="Attendee" styleClass="metadata"/>
+                        <Label fx:id="bookingName" styleClass="heading" wrapText="true" minWidth="0"/>
+                        <Label fx:id="bookingEmail" wrapText="true" minWidth="0"/>
+                        <Label fx:id="bookingPhone" styleClass="metadata"/>
+                        <Button fx:id="openPerson" text="View attendee" styleClass="link" contentDisplay="RIGHT">
+                            <graphic><Icon name="arrow-right"/></graphic>
+                        </Button>
+                    </VBox>
+                    <VBox GridPane.columnIndex="1" styleClass="seat-panel" minWidth="0">
+                        <Label fx:id="bookingEventStatus" styleClass="metadata"/>
+                        <Label fx:id="bookingTitle" styleClass="heading" wrapText="true" minWidth="0"/>
+                        <Label fx:id="bookingSchedule" wrapText="true" minWidth="0"/>
+                        <Label fx:id="bookingVenue" wrapText="true" minWidth="0"/>
+                        <VBox spacing="7" maxWidth="390">
+                            <Label fx:id="bookingNote" styleClass="metadata" wrapText="true"/>
+                            <ProgressBar fx:id="bookingOccupancy" styleClass="capacity-bar" maxWidth="Infinity" accessibleText="Confirmed seat occupancy"/>
+                        </VBox>
+                        <Button fx:id="openBookedEvent" text="View event" styleClass="link" contentDisplay="RIGHT">
+                            <graphic><Icon name="arrow-right"/></graphic>
+                        </Button>
+                    </VBox>
+                </GridPane>
+            </VBox>
+        </ScrollPane>
+        <VBox fx:id="detailState" styleClass="state" alignment="CENTER">
+            <ProgressIndicator fx:id="loader" maxWidth="26" maxHeight="26"/>
+            <Label fx:id="detailText" styleClass="metadata"/>
+            <Button fx:id="retryBooking" text="Retry" styleClass="secondary-button" onAction="#refresh"/>
+        </VBox>
+    </StackPane>
+</VBox>

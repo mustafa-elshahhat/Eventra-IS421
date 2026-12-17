@@ -1,0 +1,23 @@
+.about .identity, .about .sections, .about .technology {
+    -fx-border-color: -line;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 1.65em 0;
+    -fx-spacing: 1.05em;
+}
+.about .identity .logo { -fx-pref-width: 3.45em; -fx-pref-height: 3.45em; }
+.about .course { -fx-text-fill: -primary; -fx-font-family: "Inter SemiBold"; }
+.about .sections { -fx-vgap: 1.6em; }
+.about .student { -fx-padding: 0.93em 0.75em; -fx-spacing: 1em; -fx-border-color: -line; -fx-border-width: 0 0 1 0; }
+.about .columns { -fx-background-color: -app; -fx-padding: 0.7em 0.75em; }
+.about .columns .label, .about .role { -fx-font-family: "Inter Medium"; -fx-text-fill: -secondary; -fx-font-size: 0.93em; }
+.about .identifier { -fx-pref-width: 8em; -fx-alignment: CENTER_RIGHT; }
+.about .heading { -fx-padding: 0 0 0.8em 0; }
+.about .supervision { -fx-spacing: 0.62em; }
+.about .supervision:beside { -fx-border-color: -line; -fx-border-width: 0 0 0 1; -fx-padding: 0 0 0 2.1em; -fx-translate-x: 0; }
+.about .team { -fx-padding: 0 2em 0 0; }
+.about .role { -fx-padding: 0.45em 0 0 0; }
+.about .section-title { -fx-font-family: "Inter SemiBold"; -fx-font-size: 1.13em; }
+.about .technology { -fx-spacing: 0.65em; }
+.shell:wide .about .student { -fx-padding: 1.25em 0.75em; }
+.shell:wide .about .sections, .shell:wide .about .identity { -fx-padding: 2.2em 0; }
+.shell:compact .about .team { -fx-padding: 0; }

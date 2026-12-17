@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import com.eventra.controller.Icon?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:id="profile" styleClass="management" minHeight="0" minWidth="0"
+      fx:controller="com.eventra.controller.AttendeeDetailsController">
+    <HBox styleClass="details-nav" minHeight="-Infinity" alignment="CENTER_LEFT">
+        <Button fx:id="backToPeople" text="Back to Attendees" styleClass="link" onAction="#back">
+            <graphic><Icon name="back"/></graphic>
+        </Button>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="deleteAttendee" styleClass="quiet" onAction="#remove"/>
+        <Button fx:id="editAttendee" text="Edit attendee" styleClass="primary" onAction="#edit">
+            <graphic><Icon name="pencil"/></graphic>
+        </Button>
+    </HBox>
+    <StackPane VBox.vgrow="ALWAYS" minHeight="0" minWidth="0">
+        <ScrollPane fx:id="profileScroll" fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER">
+            <VBox styleClass="details-body" minHeight="-Infinity" minWidth="0">
+                <Label fx:id="personName" styleClass="page-title" wrapText="true" minWidth="0"/>
+                <FlowPane styleClass="contacts">
+                    <Label fx:id="personEmail" styleClass="metadata" wrapText="true" minWidth="0">
+                        <graphic><Icon name="mail"/></graphic>
+                    </Label>
+                    <Label fx:id="personPhone" styleClass="metadata">
+                        <graphic><Icon name="phone"/></graphic>
+                    </Label>
+                </FlowPane>
+                <GridPane styleClass="metrics,person-metrics">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="34"/>
+                        <ColumnConstraints percentWidth="33"/>
+                        <ColumnConstraints percentWidth="33"/>
+                    </columnConstraints>
+                    <VBox styleClass="kpi">
+                        <Label fx:id="historyTotalLabel" text="Total registrations" styleClass="metric-name"/>
+                        <Label fx:id="totalHistory" styleClass="value"/>
+                    </VBox>
+                    <VBox GridPane.columnIndex="1" styleClass="kpi,divided">
+                        <Label text="Confirmed" styleClass="metric-name"/>
+                        <Label fx:id="confirmedHistory" styleClass="value"/>
+                    </VBox>
+                    <VBox GridPane.columnIndex="2" styleClass="kpi,divided">
+                        <Label text="Cancelled" styleClass="metric-name"/>
+                        <Label fx:id="cancelledHistory" styleClass="value"/>
+                    </VBox>
+                </GridPane>
+                <HBox alignment="CENTER_LEFT" styleClass="roster-heading">
+                    <Label text="Registration history" styleClass="heading"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="registerPerson" text="Register for event" styleClass="link"><graphic><Icon name="plus"/></graphic></Button>
+                </HBox>
+                <TableView fx:id="history" accessibleText="Registration history. Press Enter to open an event."
+                           styleClass="management-table,history" minHeight="190" prefHeight="210" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="event" text="Event"/>
+                        <TableColumn fx:id="date" text="Event date"/>
+                        <TableColumn fx:id="venue" text="Venue"/>
+                        <TableColumn fx:id="registered" text="Registered on"/>
+                        <TableColumn fx:id="status" text="Status"/>
+                        <TableColumn fx:id="registrationLink" text=""/>
+                    </columns>
+                    <placeholder>
+                        <VBox styleClass="state" alignment="CENTER">
+                            <Icon name="clipboard-list"/>
+                            <Label text="No registrations yet" styleClass="empty-title"/>
+                            <Label text="This attendee has no registration history." styleClass="metadata"/>
+                        </VBox>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </ScrollPane>
+        <VBox fx:id="profileState" styleClass="state" alignment="CENTER">
+            <ProgressIndicator fx:id="profileBusy" maxWidth="26" maxHeight="26"/>
+            <Label fx:id="profileMessage" styleClass="metadata"/>
+            <Button fx:id="retryProfile" text="Retry" styleClass="secondary-button" onAction="#refresh"/>
+        </VBox>
+    </StackPane>
+</VBox>

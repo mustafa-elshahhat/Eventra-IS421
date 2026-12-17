@@ -1,0 +1,23 @@
+.catalog-filters #scope { -fx-pref-width: 14.4em; }
+.catalog-filters #capacityBox { -fx-pref-width: 11.8em; }
+#capacityBox .label { -fx-font-size: 0.91em; }
+#capacityBox .text-field { -fx-alignment: center-right; }
+#availabilityBar .chip { -fx-max-width: 46em; }
+#checkAvailability { -fx-graphic-text-gap: 0.6em; }
+#checkAvailability .outline { -fx-stroke: -secondary; }
+#catalogTable .table-row-cell, #scheduleTable .table-row-cell { -fx-cursor: hand; }
+.catalog-description { -fx-padding: 0.4em 0 1.55em 0; -fx-line-spacing: 3; }
+#eventState { -fx-pref-width: 11em; }
+.next-event { -fx-padding: 1.15em 0 0 0; }
+.next-event .link { -fx-alignment: center-left; }
+.record-drawer .fields { -fx-spacing: 1.5em; -fx-padding: 1.75em 1.85em; }
+.record-drawer #recordDescription { -fx-pref-height: 9em; }
+.record-drawer #addressInput { -fx-pref-height: 5em; }
+.shell:short .record-drawer .fields { -fx-spacing: 1em; }
+.modal.availability-dialog { -fx-pref-width: 31em; -fx-spacing: 1em; }
+.shell:short .modal.availability-dialog { -fx-spacing: 0.55em; -fx-padding: 1.1em 1.5em; }
+.inline-add { -fx-padding: 0; -fx-font-size: 0.92em; }
+#prerequisites #guidance { -fx-text-fill: -warning; }
+#missingActions .link { -fx-padding: 0.25em 0; }
+#missingActions .icon { -fx-pref-width: 1.2em; -fx-pref-height: 1.2em; }
+#missingActions .outline { -fx-stroke: -primary; }

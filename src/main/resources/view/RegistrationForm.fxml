@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import com.eventra.controller.Icon?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.eventra.controller.RegistrationFormController"
+           fx:id="registrationDrawer" styleClass="scrim">
+    <VBox fx:id="panel" StackPane.alignment="CENTER_RIGHT" styleClass="drawer,booking-drawer" minHeight="0">
+        <HBox styleClass="drawer-header" alignment="CENTER_LEFT" minHeight="-Infinity">
+            <Label text="New registration" styleClass="heading"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="closeRegistration" styleClass="small-button" onAction="#close" accessibleText="Close registration form">
+                <graphic><Icon name="close"/></graphic>
+            </Button>
+        </HBox>
+        <StackPane VBox.vgrow="ALWAYS" minHeight="0">
+            <ScrollPane fx:id="bookingFormScroll" fitToWidth="true" hbarPolicy="NEVER" focusTraversable="false">
+                <VBox fx:id="fields" styleClass="fields" minWidth="0">
+                    <HBox styleClass="booking-section" alignment="CENTER_LEFT">
+                        <Icon name="calendar"/><Label text="Event"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="changeEvent" text="Change event" onAction="#chooseEvent" styleClass="link"/>
+                    </HBox>
+                    <VBox fx:id="eventPickerBox" styleClass="picker-slot"/>
+                    <VBox fx:id="eventInfo" styleClass="selection-info" minWidth="0">
+                        <Label fx:id="selectedEvent" wrapText="true" styleClass="selection-title" minWidth="0"/>
+                        <Label fx:id="eventMeta" styleClass="metadata" wrapText="true" minWidth="0"/>
+                        <Label fx:id="eventWhen" wrapText="true" minWidth="0"/>
+                        <ProgressBar fx:id="occupancyBar" maxWidth="Infinity"/>
+                        <HBox alignment="CENTER_LEFT">
+                            <Label fx:id="seatInfo" styleClass="metadata" minWidth="0"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="availableSeats" styleClass="seat-value"/>
+                        </HBox>
+                    </VBox>
+                    <Label fx:id="unavailable" styleClass="guidance" wrapText="true" maxWidth="Infinity"/>
+                    <HBox styleClass="booking-section,ruled" alignment="CENTER_LEFT">
+                        <Icon name="users"/><Label text="Attendee"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="changeAttendee" text="Change attendee" onAction="#chooseAttendee" styleClass="link"/>
+                        <Button fx:id="createAttendee" text="Add attendee" onAction="#create" styleClass="link">
+                            <graphic><Icon name="plus"/></graphic>
+                        </Button>
+                    </HBox>
+                    <VBox fx:id="attendeePickerBox" styleClass="picker-slot"/>
+                    <VBox fx:id="attendeeInfo" styleClass="selection-info" minWidth="0">
+                        <Label fx:id="selectedAttendee" wrapText="true" styleClass="selection-title" minWidth="0"/>
+                        <Label fx:id="contact" styleClass="metadata" wrapText="true" minWidth="0"/>
+                    </VBox>
+                    <VBox styleClass="summary-block,ruled" minWidth="0">
+                        <Label text="Registration summary" styleClass="selection-title"/>
+                        <Label fx:id="summaryText" wrapText="true" styleClass="metadata" minWidth="0"/>
+                        <Label fx:id="pairMessage" styleClass="guidance" wrapText="true" maxWidth="Infinity"/>
+                        <Button fx:id="inspectExisting" text="View existing registration" onAction="#inspect" styleClass="link"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+            <VBox fx:id="bookingState" alignment="CENTER" styleClass="state">
+                <ProgressIndicator fx:id="loading" maxWidth="26" maxHeight="26"/>
+                <Label fx:id="loadStatus" styleClass="metadata"/>
+                <Button fx:id="retry" text="Retry" onAction="#reload" styleClass="secondary-button"/>
+            </VBox>
+        </StackPane>
+        <VBox styleClass="drawer-footer" minHeight="-Infinity">
+            <Label fx:id="bookingError" styleClass="field-error" wrapText="true" minWidth="0"/>
+            <HBox alignment="CENTER_RIGHT" styleClass="form-actions">
+                <Button fx:id="reloadOptions" styleClass="tool-button" onAction="#reload" accessibleText="Refresh availability">
+                    <graphic><Icon name="refresh"/></graphic>
+                    <tooltip><Tooltip text="Refresh availability (F5)"/></tooltip>
+                </Button>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="abortBooking" text="Cancel" styleClass="secondary-button" onAction="#close"/>
+                <Button fx:id="confirmBooking" text="Confirm registration" styleClass="primary" onAction="#submit"/>
+            </HBox>
+        </VBox>
+    </VBox>
+    <StackPane fx:id="dialogLayer" visible="false" managed="false"/>
+</StackPane>

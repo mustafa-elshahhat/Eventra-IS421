@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import com.eventra.controller.Icon?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:id="reportPane" minWidth="0" minHeight="0">
+    <FlowPane fx:id="toolbar" styleClass="filters,report-filters" minHeight="-Infinity" alignment="CENTER_LEFT">
+        <HBox styleClass="search-box" fx:id="searchBox" alignment="CENTER_LEFT">
+            <Icon name="search"/>
+            <TextField fx:id="reportSearch" HBox.hgrow="ALWAYS" minWidth="0"/>
+            <Button fx:id="clearSearch" styleClass="small-button" accessibleText="Clear search">
+                <graphic><Icon name="close"/></graphic>
+            </Button>
+        </HBox>
+        <Button fx:id="firstFilter" styleClass="range" contentDisplay="RIGHT"><graphic><Icon name="search"/></graphic></Button>
+        <Button fx:id="secondFilter" styleClass="range" contentDisplay="RIGHT"><graphic><Icon name="search"/></graphic></Button>
+        <ComboBox fx:id="reportStatus" accessibleText="Status" styleClass="filter"/>
+        <Button fx:id="reportDates" styleClass="range"><graphic><Icon name="calendar"/></graphic></Button>
+        <Button fx:id="clearFilters" text="Clear filters" styleClass="link,clear-all" onAction="#reset"/>
+    </FlowPane>
+    <FlowPane fx:id="chips" styleClass="chips" visible="false" managed="false" minHeight="-Infinity"/>
+    <HBox fx:id="summary" styleClass="metrics,report-summary" minHeight="-Infinity"/>
+    <Label fx:id="definition" styleClass="metadata,report-note" minHeight="-Infinity" wrapText="true"/>
+    <StackPane VBox.vgrow="ALWAYS" minHeight="0" minWidth="0">
+        <TableView fx:id="reportTable" styleClass="management-table,report-table" minWidth="0" minHeight="0"
+                   ><tooltip><Tooltip text="Enter opens details · F2 shows full row text"/></tooltip></TableView>
+        <VBox fx:id="state" alignment="CENTER" styleClass="results-state">
+            <ProgressIndicator fx:id="spinner" maxWidth="28" maxHeight="28"/>
+            <Icon fx:id="stateIcon" name="calendar"/>
+            <Label fx:id="message" styleClass="empty-title"/>
+            <Label fx:id="hint" styleClass="caption" wrapText="true"/>
+            <Button fx:id="recover" styleClass="secondary-button"/>
+        </VBox>
+    </StackPane>
+    <HBox fx:id="footer" styleClass="pagination-bar" alignment="CENTER_LEFT" minHeight="-Infinity">
+        <Label fx:id="rangeLabel"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Rows per page" styleClass="rows-label"/>
+        <ComboBox fx:id="pageSize" accessibleText="Rows per page"/>
+        <Button fx:id="previous" onAction="#previousPage" styleClass="tool-button" accessibleText="Previous page">
+            <graphic><Icon name="back"/></graphic><tooltip><Tooltip text="Previous page"/></tooltip>
+        </Button>
+        <Label fx:id="pageNumber"/>
+        <Button fx:id="next" onAction="#nextPage" styleClass="tool-button" accessibleText="Next page">
+            <graphic><Icon name="chevron-right"/></graphic><tooltip><Tooltip text="Next page"/></tooltip>
+        </Button>
+    </HBox>
+</VBox>

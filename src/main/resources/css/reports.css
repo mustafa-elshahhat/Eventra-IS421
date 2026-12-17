@@ -1,0 +1,58 @@
+/* Meridian report selector and shared comparison scale. */
+.reports .page-header { -fx-pref-height: 5.05em; }
+#refreshReports { -fx-graphic-text-gap: 0.55em; }
+#refreshReports .icon { -fx-pref-width: 1.15em; -fx-pref-height: 1.15em; }
+.report-tabs { -fx-spacing: 2.1em; -fx-border-color: -line; -fx-border-width: 0 0 1 0; }
+.report-tabs .button {
+    -fx-pref-height: 3em; -fx-padding: 0 0.2em 0.35em 0.2em;
+    -fx-font-family: "Inter Medium"; -fx-font-size: 1.02em;
+    -fx-text-fill: -secondary; -fx-border-radius: 0; -fx-border-width: 0 0 3 0;
+    -fx-border-color: transparent;
+}
+.report-tabs .button.selected {
+    -fx-text-fill: -primary-hover; -fx-font-family: "Inter SemiBold"; -fx-border-color: -primary;
+}
+.report-tabs .button:hover { -fx-text-fill: -primary; }
+.report-tabs .button:focus-visible { -fx-background-color: -selection; -fx-border-insets: 0; }
+.reports .report-filters { -fx-border-width: 0; -fx-padding: 1.25em 0; }
+.report-filters #firstFilter { -fx-pref-width: 11.7em; }
+.report-filters #secondFilter { -fx-pref-width: 10em; }
+.report-filters #reportStatus { -fx-pref-width: 10.5em; }
+.report-filters #reportDates { -fx-pref-width: 11.65em; }
+.report-filters .range:applied { -fx-background-color: -primary-subtle; -fx-text-fill: -primary-hover; }
+.report-filters .range .icon { -fx-pref-width: 1.1em; -fx-pref-height: 1.1em; }
+.report-filters #clearFilters { -fx-pref-width: 6.6em; }
+.reports .chip { -fx-max-width: 25em; }
+.report-summary { -fx-padding: 1.02em 0; }
+.report-summary .kpi { -fx-spacing: 0.32em; }
+.report-summary .value { -fx-font-size: 1.84em; }
+.report-summary .metric-name { -fx-font-size: 0.96em; }
+.report-summary .kpi:last-child .value { -fx-text-fill: -primary; }
+.report-note { -fx-font-size: 0.91em; -fx-padding: 1em 0.25em; }
+.report-table .table-row-cell:filled { -fx-cursor: hand; }
+.report-table .comparison .progress-bar { -fx-pref-height: 0.83em; }
+.report-table .comparison .progress-bar > .track { -fx-background-color: transparent; }
+.report-table .comparison .progress-bar > .bar { -fx-background-radius: 0; }
+.report-table .comparison { -fx-padding: 0 1.6em 0 0; }
+.report-table .comparison .label { -fx-font-family: "Inter Medium"; }
+.report-table .seat-meter { -fx-max-width: 7.45em; }
+.report-table .seat-meter .progress-bar { -fx-pref-height: 0.46em; }
+.report-table .seat-meter .label { -fx-font-family: "Inter Medium"; }
+.shell:compact .report-tabs { -fx-spacing: 1.42em; }
+.shell:compact .report-tabs .button { -fx-font-size: 0.96em; }
+.shell:compact .report-table .comparison { -fx-padding: 0 0.6em 0 0; }
+.shell:compact .report-table .badge { -fx-font-size: 0.84em; -fx-padding: 0.35em 0.52em; }
+.shell:compact .report-table .column-header { -fx-padding: 0 5 0 7; }
+.shell:compact .report-table .column-header .label { -fx-font-size: 0.85em; }
+.shell:compact .report-filters #firstFilter { -fx-pref-width: 10.9em; }
+.shell:compact .report-filters #secondFilter { -fx-pref-width: 9em; }
+.shell:compact .report-filters #reportDates { -fx-pref-width: 11em; }
+.shell:short .reports .page-header { -fx-pref-height: 4.2em; }
+.shell:short .report-tabs .button { -fx-pref-height: 2.65em; }
+.shell:short .reports .report-filters { -fx-padding: 0.76em 0; }
+.shell:short .report-summary { -fx-padding: 0.65em 0; }
+.shell:short .report-summary .value { -fx-font-size: 1.59em; }
+.shell:short .report-note { -fx-padding: 0.72em 0; }
+.shell:short .report-table { -fx-fixed-cell-size: 3.6em; }
+.shell:wide .reports .page-header { -fx-pref-height: 5.5em; }
+.shell:wide .report-table { -fx-fixed-cell-size: 3.55em; }

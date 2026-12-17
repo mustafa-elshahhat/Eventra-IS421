@@ -1,0 +1,37 @@
+# Maven and local build output
+/target/
+/bin/
+/out/
+*.class
+
+# Eclipse, IntelliJ and VS Code
+.classpath
+.project
+.settings/
+.metadata/
+.idea/
+*.iml
+.vscode/
+
+# Temporary files and logs
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+*.log
+*.log.*
+logs/
+Thumbs.db
+.DS_Store
+
+# ObjectDB runtime files. Keep only the course submission database in data.
+*.odb
+*.odb.*
+*.odb_*
+*.lck
+*.lock
+*.odbl
+*.odr
+/data/*
+!/data/eventra.odb

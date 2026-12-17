@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import com.eventra.controller.Icon?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:id="attendeeDrawer" styleClass="scrim"
+           fx:controller="com.eventra.controller.AttendeeFormController">
+    <VBox fx:id="panel" StackPane.alignment="CENTER_RIGHT" styleClass="drawer,contact-drawer" minHeight="0">
+        <HBox styleClass="drawer-header" alignment="CENTER_LEFT" minHeight="-Infinity">
+            <Label fx:id="contactTitle" styleClass="heading"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="closeContact" styleClass="small-button" onAction="#close" accessibleText="Close form">
+                <graphic><Icon name="close"/></graphic>
+            </Button>
+        </HBox>
+        <StackPane VBox.vgrow="ALWAYS" minHeight="0">
+            <ScrollPane fx:id="contactScroll" fitToWidth="true" hbarPolicy="NEVER" focusTraversable="false">
+                <VBox fx:id="contactFields" styleClass="fields" minWidth="0">
+                    <VBox styleClass="field">
+                        <HBox alignment="CENTER_LEFT" spacing="6">
+                            <Label text="Full name"/><Label text="Required" styleClass="helper"/>
+                        </HBox>
+                        <TextField fx:id="nameInput" promptText="Enter full name" accessibleText="Full name, required"/>
+                        <Label fx:id="nameError" styleClass="field-error"/>
+                    </VBox>
+                    <VBox styleClass="field">
+                        <HBox alignment="CENTER_LEFT" spacing="6">
+                            <Label text="Email address"/><Label text="Required" styleClass="helper"/>
+                        </HBox>
+                        <TextField fx:id="emailInput" promptText="name@example.org" accessibleText="Email address, required"/>
+                        <Label fx:id="emailError" styleClass="field-error"/>
+                        <Label fx:id="emailHint" text="Each attendee needs a unique email address." styleClass="helper"/>
+                    </VBox>
+                    <VBox styleClass="field">
+                        <HBox alignment="CENTER_LEFT" spacing="6">
+                            <Label text="Phone number"/><Label text="Optional" styleClass="helper"/>
+                        </HBox>
+                        <TextField fx:id="phoneInput" promptText="Enter phone number" accessibleText="Phone number, optional"/>
+                        <Label fx:id="phoneError" styleClass="field-error"/>
+                        <Label fx:id="phoneHint" text="Use 7 to 15 digits. You can include a country code." styleClass="helper" wrapText="true"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+            <VBox fx:id="contactState" alignment="CENTER" styleClass="state">
+                <ProgressIndicator fx:id="progress" maxWidth="26" maxHeight="26"/>
+                <Label fx:id="loadMessage" styleClass="metadata"/>
+                <Button fx:id="retryContact" text="Retry" onAction="#load" styleClass="secondary-button"/>
+            </VBox>
+        </StackPane>
+        <VBox styleClass="drawer-footer" minHeight="-Infinity">
+            <Label fx:id="contactError" styleClass="field-error"/>
+            <HBox alignment="CENTER_RIGHT" styleClass="form-actions">
+                <Button fx:id="cancelContact" text="Cancel" styleClass="secondary-button" onAction="#close"/>
+                <Button fx:id="saveContact" styleClass="primary" onAction="#save"/>
+            </HBox>
+        </VBox>
+    </VBox>
+    <StackPane fx:id="confirmation" visible="false" managed="false"/>
+</StackPane>

@@ -1,0 +1,58 @@
+/* Registration directory */
+#registryRoot .chip { -fx-max-width: 28em; }
+.registry-filters #eventFilter { -fx-pref-width: 9.8em; }
+.registry-filters #dateRange { -fx-pref-width: 11.8em; }
+.registry-filters #status { -fx-pref-width: 10em; }
+#registryTable .badge { -fx-padding: 0.36em 0.5em; -fx-graphic-text-gap: 0.4em; }
+#registryTable .detail-text { -fx-font-size: 0.87em; }
+.recent-link { -fx-cursor: hand; }
+.recent-link:hover, .recent-link:focused { -fx-background-color: -selection; }
+#historyTotalLabel:focused, #totalHistory:focused, #registrationCount:focused { -fx-underline: true; }
+.booking-body { -fx-padding: 2em 2.1em; }
+.booking-body .contacts { -fx-padding: 0.9em 0 1.85em 0; }
+.booking-body .overview { -fx-padding: 1.9em 0; }
+.booking-body .seat-panel { -fx-spacing: 1em; }
+.shell .label:full, .shell .selection-info .seat-value:full { -fx-text-fill: -warning; }
+.shell .progress-bar:full .bar { -fx-background-color: -warning; }
+.modal.registration-confirm { -fx-pref-width: 35em; }
+.registration-confirm .registration-event { -fx-font-family: "Inter Medium"; }
+.modal.filter-dialog { -fx-pref-width: 36em; }
+
+/* Inline search and keyboard results */
+.picker { -fx-spacing: 0.42em; }
+.picker > .text-field {
+    -fx-background-color: -surface; -fx-background-insets: 0; -fx-padding: 0 0.85em;
+    -fx-pref-height: 2.76em; -fx-border-color: -strong-line; -fx-text-fill: -ink;
+    -fx-background-radius: 6; -fx-border-radius: 6; -fx-prompt-text-fill: -muted;
+}
+.picker > .text-field:focused { -fx-border-color: -primary; -fx-effect: dropshadow(gaussian, rgba(15,118,110,0.14), 4, 0.55, 0, 0); }
+.picker > .list-view {
+    -fx-background-color: -surface; -fx-padding: 3; -fx-background-insets: 0;
+    -fx-pref-height: 16em; -fx-fixed-cell-size: 3.8em; -fx-border-color: -line;
+    -fx-border-radius: 6; -fx-background-radius: 6;
+}
+.picker > .list-view:focused { -fx-border-color: -primary; }
+.picker .list-cell { -fx-background-color: -surface; -fx-padding: 0 0.75em; -fx-background-radius: 4; }
+.picker .list-cell:filled { -fx-cursor: hand; }
+.picker .list-cell:filled:hover { -fx-background-color: -app; }
+.picker .list-cell:filled:selected { -fx-background-color: -selection; }
+.picker .row-title { -fx-font-family: "Inter SemiBold"; -fx-text-fill: -ink; }
+.picker .detail-text { -fx-text-fill: -secondary; -fx-font-size: 0.88em; }
+.shell:short .filter-dialog .list-view { -fx-pref-height: 12em; }
+.booking-drawer .fields { -fx-spacing: 1.05em; -fx-padding: 1.4em 1.85em; }
+.booking-section { -fx-spacing: 0.65em; }
+.booking-section .icon { -fx-pref-width: 1.25em; -fx-pref-height: 1.25em; }
+.booking-section .outline { -fx-stroke: -primary; }
+.booking-section .label, .selection-title { -fx-font-family: "Inter SemiBold"; -fx-font-size: 1.07em; }
+.booking-section .link { -fx-font-size: 0.94em; }
+.booking-drawer .ruled { -fx-border-color: -line; -fx-border-width: 1 0 0 0; -fx-padding: 1.3em 0 0 0; }
+.selection-info { -fx-spacing: 0.53em; }
+.selection-info .selection-title { -fx-font-size: 1.16em; }
+.selection-info .progress-bar { -fx-pref-height: 0.62em; -fx-padding: 0.15em 0 0 0; }
+.selection-info .seat-value { -fx-text-fill: -primary; -fx-font-family: "Inter SemiBold"; }
+.summary-block { -fx-spacing: 0.82em; }
+#summaryText { -fx-line-spacing: 4; }
+.booking-drawer .guidance { -fx-padding: 0.8em; -fx-font-size: 0.95em; }
+.shell:short .booking-drawer .fields { -fx-spacing: 0.85em; -fx-padding: 1.15em 1.55em; }
+.shell:short .booking-drawer .ruled { -fx-padding: 1em 0 0 0; }
+.shell:wide .booking-drawer .fields { -fx-spacing: 1.45em; -fx-padding: 1.75em 1.85em; }

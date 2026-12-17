@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import com.eventra.controller.Icon?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:id="drawerLayer" styleClass="scrim"
+           fx:controller="com.eventra.controller.EventFormController">
+    <VBox fx:id="drawer" StackPane.alignment="CENTER_RIGHT" styleClass="drawer" minHeight="0">
+        <HBox styleClass="drawer-header" alignment="CENTER_LEFT" minHeight="-Infinity">
+            <Label fx:id="formTitle" styleClass="heading"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="closeForm" styleClass="small-button" onAction="#close" accessibleText="Close form">
+                <graphic><Icon name="close"/></graphic>
+            </Button>
+        </HBox>
+        <StackPane VBox.vgrow="ALWAYS" minHeight="0">
+            <ScrollPane fx:id="formScroll" fitToWidth="true" hbarPolicy="NEVER" focusTraversable="false">
+                <VBox fx:id="fields" styleClass="fields" minWidth="0">
+                    <VBox fx:id="prerequisites" styleClass="guidance" spacing="8">
+                        <Label fx:id="guidance" wrapText="true" maxWidth="Infinity"/>
+                        <HBox fx:id="missingActions" spacing="18">
+                            <Button fx:id="addCategory" text="Add category" onAction="#addCategory" styleClass="link"><graphic><Icon name="plus"/></graphic></Button>
+                            <Button fx:id="addVenue" text="Add venue" onAction="#addVenue" styleClass="link"><graphic><Icon name="plus"/></graphic></Button>
+                        </HBox>
+                    </VBox>
+                    <GridPane styleClass="field-grid">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="61"/>
+                            <ColumnConstraints percentWidth="39"/>
+                        </columnConstraints>
+                        <VBox styleClass="field" minWidth="0">
+                            <Label text="Event title"/>
+                            <TextField fx:id="titleInput" promptText="Enter event title" accessibleText="Event title" minWidth="0"/>
+                            <Label fx:id="titleError" styleClass="field-error"/>
+                        </VBox>
+                        <VBox GridPane.columnIndex="1" styleClass="field" minWidth="0">
+                            <HBox alignment="CENTER_LEFT">
+                                <Label text="Category"/><Region HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="inlineCategory" text="+ Add" accessibleText="Add category" styleClass="link,inline-add" onAction="#addCategory"/>
+                            </HBox>
+                            <ComboBox fx:id="categoryInput" promptText="Select category" accessibleText="Category" minWidth="0" maxWidth="Infinity"/>
+                            <Label fx:id="categoryError" styleClass="field-error"/>
+                        </VBox>
+                    </GridPane>
+                    <VBox styleClass="field">
+                        <HBox alignment="CENTER_LEFT" spacing="6">
+                            <Label text="Description"/>
+                            <Label text="Optional" styleClass="helper"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="characters" styleClass="helper"/>
+                        </HBox>
+                        <TextArea fx:id="descriptionInput" promptText="What is this event about?" accessibleText="Description"
+                                  wrapText="true" prefRowCount="3" minWidth="0"/>
+                        <Label fx:id="descriptionError" styleClass="field-error"/>
+                    </VBox>
+                    <HBox styleClass="form-section" alignment="CENTER_LEFT">
+                        <Icon name="calendar"/><Label text="Schedule"/>
+                        <Region HBox.hgrow="ALWAYS"/><Label text="Cairo time · 24-hour" styleClass="helper"/>
+                    </HBox>
+                    <GridPane styleClass="field-grid">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="61"/>
+                            <ColumnConstraints percentWidth="39"/>
+                        </columnConstraints>
+                        <VBox styleClass="field">
+                            <Label text="Start date"/>
+                            <DatePicker fx:id="startDate" promptText="Select date" editable="false" accessibleText="Start date" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox GridPane.columnIndex="1" styleClass="field">
+                            <Label text="Start time"/>
+                            <TextField fx:id="startTime" promptText="HH:mm" accessibleText="Start time in 24-hour format" minWidth="0"/>
+                        </VBox>
+                        <Label fx:id="startError" wrapText="true" minWidth="0" GridPane.rowIndex="1" GridPane.columnSpan="2" styleClass="field-error"/>
+                        <VBox GridPane.rowIndex="2" styleClass="field">
+                            <Label text="End date"/>
+                            <DatePicker fx:id="endDate" promptText="Select date" editable="false" accessibleText="End date" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="field">
+                            <Label text="End time"/>
+                            <TextField fx:id="endTime" promptText="HH:mm" accessibleText="End time in 24-hour format" minWidth="0"/>
+                        </VBox>
+                        <Label fx:id="endError" wrapText="true" minWidth="0" GridPane.rowIndex="3" GridPane.columnSpan="2" styleClass="field-error"/>
+                    </GridPane>
+                    <HBox styleClass="form-section" alignment="CENTER_LEFT">
+                        <Icon name="map-pin"/><Label text="Venue and capacity"/>
+                    </HBox>
+                    <GridPane styleClass="field-grid">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="61"/>
+                            <ColumnConstraints percentWidth="39"/>
+                        </columnConstraints>
+                        <VBox styleClass="field" minWidth="0">
+                            <HBox alignment="CENTER_LEFT">
+                                <Label text="Venue"/><Region HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="inlineVenue" text="+ Add" accessibleText="Add venue" styleClass="link,inline-add" onAction="#addVenue"/>
+                            </HBox>
+                            <ComboBox fx:id="venueInput" promptText="Select venue" accessibleText="Venue" minWidth="0" maxWidth="Infinity"/>
+                            <Label fx:id="venueHint" styleClass="helper" wrapText="true"/>
+                            <Label fx:id="venueError" styleClass="field-error"/>
+                        </VBox>
+                        <VBox GridPane.columnIndex="1" styleClass="field" minWidth="0">
+                            <Label text="Capacity"/>
+                            <TextField fx:id="capacityInput" promptText="Seats" accessibleText="Capacity in seats" minWidth="0"/>
+                            <Label fx:id="minimum" styleClass="helper" wrapText="true"/>
+                            <Label fx:id="capacityError" styleClass="field-error"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+            </ScrollPane>
+            <VBox fx:id="formState" alignment="CENTER" styleClass="state">
+                <ProgressIndicator fx:id="formBusy" maxWidth="26" maxHeight="26"/>
+                <Label fx:id="formMessage" styleClass="metadata" wrapText="true"/>
+                <Button fx:id="retryForm" text="Retry" onAction="#load" styleClass="secondary-button"/>
+            </VBox>
+        </StackPane>
+        <VBox styleClass="drawer-footer" minHeight="-Infinity">
+            <Label fx:id="saveError" styleClass="field-error"/>
+            <HBox alignment="CENTER_RIGHT" styleClass="form-actions">
+                <Button fx:id="cancelForm" text="Cancel" styleClass="secondary-button" onAction="#close"/>
+                <Button fx:id="saveEvent" styleClass="primary" onAction="#save"/>
+            </HBox>
+        </VBox>
+    </VBox>
+    <StackPane fx:id="promptLayer" visible="false" managed="false"/>
+</StackPane>

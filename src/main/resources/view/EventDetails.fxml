@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import com.eventra.controller.Icon?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:id="detailsRoot" styleClass="management"
+           fx:controller="com.eventra.controller.EventDetailsController" minWidth="0" minHeight="0">
+    <VBox fx:id="detailsPage" minWidth="0" minHeight="0">
+        <HBox styleClass="details-nav" alignment="CENTER_LEFT" minHeight="-Infinity">
+            <Button fx:id="goBack" styleClass="link" onAction="#back"><graphic><Icon name="back"/></graphic></Button>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="removeEvent" text="Delete permanently" styleClass="destructive,quiet" onAction="#delete"/>
+            <Button fx:id="stopEvent" text="Cancel event" styleClass="secondary-button" onAction="#cancel"/>
+            <Button fx:id="editEvent" text="Edit event" styleClass="primary" onAction="#edit">
+                <graphic><Icon name="pencil"/></graphic>
+            </Button>
+        </HBox>
+        <StackPane VBox.vgrow="ALWAYS" minHeight="0">
+            <ScrollPane fx:id="detailsScroll" fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER">
+                <VBox styleClass="details-body" minHeight="-Infinity" minWidth="0">
+                    <HBox fx:id="labels" alignment="CENTER_LEFT" styleClass="detail-labels">
+                        <Label fx:id="eventCategory" styleClass="metadata" minWidth="0">
+                            <graphic><Icon name="tag"/></graphic>
+                        </Label>
+                    </HBox>
+                    <Label fx:id="eventName" wrapText="true" styleClass="page-title" minWidth="0"/>
+                    <Label fx:id="descriptionText" wrapText="true" styleClass="description-text" minWidth="0"/>
+                    <GridPane styleClass="overview">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="56"/>
+                            <ColumnConstraints percentWidth="44"/>
+                        </columnConstraints>
+                        <VBox styleClass="schedule-panel" minWidth="0">
+                            <Label text="Event details" styleClass="heading"/>
+                            <HBox alignment="CENTER_LEFT" styleClass="detail-line">
+                                <Icon name="calendar"/><Label text="Starts" styleClass="field-name"/>
+                                <Label fx:id="starts" wrapText="true" minWidth="0"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" styleClass="detail-line">
+                                <Icon name="calendar"/><Label text="Ends" styleClass="field-name"/>
+                                <Label fx:id="ends" wrapText="true" minWidth="0"/>
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" styleClass="detail-line">
+                                <Icon name="map-pin"/><Label text="Venue" styleClass="field-name"/>
+                                <Label fx:id="venueLocation" wrapText="true" minWidth="0"/>
+                            </HBox>
+                        </VBox>
+                        <VBox GridPane.columnIndex="1" styleClass="seat-panel" minWidth="0">
+                            <HBox alignment="CENTER_LEFT" styleClass="detail-labels">
+                                <Label text="Capacity" styleClass="heading"/>
+                                <Label fx:id="full" text="Full" styleClass="full-tag"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="occupancy" styleClass="meter-value"/>
+                            </HBox>
+                            <ProgressBar fx:id="seatBar" maxWidth="Infinity" styleClass="capacity-bar"/>
+                            <HBox><Label text="Total seats" styleClass="metadata"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="seats" styleClass="detail-number"/></HBox>
+                            <HBox><Label text="Confirmed" styleClass="metadata"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="confirmed" styleClass="detail-number"/></HBox>
+                            <Label fx:id="registrationClosed" text="Registration closed" styleClass="closed-label"/>
+                            <HBox fx:id="remainingRow"><Label text="Remaining seats" styleClass="metadata"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="remaining" styleClass="detail-number"/></HBox>
+                        </VBox>
+                    </GridPane>
+                    <HBox alignment="CENTER_LEFT" styleClass="roster-heading">
+                        <Label text="Registrations" styleClass="heading"/>
+                        <Label fx:id="registrationCount" styleClass="result-count"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="availability" styleClass="metadata" minWidth="0"/>
+                        <Button fx:id="registerEvent" text="Register attendee" styleClass="link"><graphic><Icon name="plus"/></graphic></Button>
+                    </HBox>
+                    <TableView fx:id="bookings" styleClass="management-table,roster" VBox.vgrow="ALWAYS"
+                               minHeight="188" prefHeight="188" accessibleText="Registrations">
+                        <columns>
+                            <TableColumn fx:id="person" text="Attendee"/>
+                            <TableColumn fx:id="email" text="Email"/>
+                            <TableColumn fx:id="registered" text="Registered on"/>
+                            <TableColumn fx:id="bookingStatus" text="Status"/>
+                            <TableColumn fx:id="registrationLink" text=""/>
+                        </columns>
+                        <placeholder>
+                            <VBox alignment="CENTER" styleClass="state">
+                                <Icon name="clipboard-list"/>
+                                <Label text="No registrations" styleClass="empty-title"/>
+                                <Label fx:id="emptyHint" styleClass="metadata"/>
+                            </VBox>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </ScrollPane>
+            <VBox fx:id="loadingDetails" styleClass="state" alignment="CENTER">
+                <ProgressIndicator fx:id="busy" maxWidth="28" maxHeight="28"/>
+                <Label fx:id="detailMessage" styleClass="metadata"/>
+                <Button fx:id="retryDetails" text="Retry" onAction="#refresh" styleClass="secondary-button"/>
+            </VBox>
+        </StackPane>
+    </VBox>
+</StackPane>

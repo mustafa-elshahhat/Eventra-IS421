@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import com.eventra.controller.Icon?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.eventra.controller.AboutController"
+      styleClass="surface,about" stylesheets="@../css/about.css" minWidth="0" minHeight="0">
+    <HBox styleClass="page-header" alignment="CENTER_LEFT" minHeight="-Infinity">
+        <Label text="About Eventra" styleClass="page-title"/>
+    </HBox>
+    <ScrollPane fx:id="aboutScroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                minHeight="0" minWidth="0" focusTraversable="true" accessibleText="About Eventra" accessibleHelp="Scroll for credits. Escape returns to the previous screen.">
+        <VBox styleClass="body" minWidth="0">
+            <VBox styleClass="identity">
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <Icon name="mark" fx:id="aboutLogo" styleClass="logo"/>
+                    <VBox spacing="3">
+                        <Label text="Eventra" styleClass="wordmark"/>
+                        <Label text="Event Management System" styleClass="metadata"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="version" styleClass="metadata"/>
+                </HBox>
+                <Label wrapText="true" text="Eventra is a desktop application for managing events, attendees, registrations, venues and categories, with integrated reporting and capacity monitoring."/>
+                <Label text="IS421 — Object Oriented Database" styleClass="course"/>
+            </VBox>
+            <GridPane fx:id="sections" styleClass="sections" minWidth="0">
+                <VBox styleClass="team" minWidth="0">
+                    <Label text="Project Team" styleClass="heading"/>
+                    <Label text="Group 2" styleClass="metadata"/>
+                    <HBox styleClass="student,columns" alignment="CENTER_LEFT">
+                        <Label text="Student Name" wrapText="true" minWidth="0" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Label text="Student ID" styleClass="identifier" minWidth="-Infinity"/>
+                    </HBox>
+                    <HBox styleClass="student" alignment="CENTER_LEFT">
+                        <Label text="Mostafa Elshahat Elsayed Abdelaziz" wrapText="true" minWidth="0" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Label text="105853" styleClass="identifier" minWidth="-Infinity"/>
+                    </HBox>
+                    <HBox styleClass="student" alignment="CENTER_LEFT">
+                        <Label text="Mohamed Abdelhalim Mahmoud Abdelhalim Emam" wrapText="true" minWidth="0" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Label text="105983" styleClass="identifier" minWidth="-Infinity"/>
+                    </HBox>
+                    <HBox styleClass="student" alignment="CENTER_LEFT">
+                        <Label text="Malak Elnabawy Ibrahim" wrapText="true" minWidth="0" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Label text="99354" styleClass="identifier" minWidth="-Infinity"/>
+                    </HBox>
+                    <HBox styleClass="student" alignment="CENTER_LEFT">
+                        <Label text="Mina Samuel Nasif Salib" wrapText="true" minWidth="0" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Label text="106311" styleClass="identifier" minWidth="-Infinity"/>
+                    </HBox>
+                </VBox>
+                <VBox fx:id="supervision" styleClass="supervision" minWidth="0">
+                    <Label text="Academic Supervision" styleClass="heading"/>
+                    <Label text="Course Instructor" styleClass="role"/>
+                    <Label text="Dr. Ahmed Saeed"/>
+                    <Label text="Teaching Assistants" styleClass="role"/>
+                    <Label text="Eman Rady"/>
+                    <Label text="Shahd Mostafa"/>
+                </VBox>
+            </GridPane>
+            <VBox styleClass="technology">
+                <Label text="Built with" styleClass="section-title"/>
+                <Label text="Java   ·   JavaFX   ·   FXML   ·   ObjectDB   ·   JPA   ·   JPQL   ·   Apache Maven" wrapText="true" styleClass="metadata"/>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

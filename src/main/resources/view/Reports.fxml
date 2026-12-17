@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import com.eventra.controller.Icon?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.eventra.controller.ReportsController"
+      fx:id="reportsPage" styleClass="management,reports" minWidth="0" minHeight="0">
+    <HBox styleClass="page-header" minHeight="-Infinity" alignment="CENTER_LEFT">
+        <Label text="Reports" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="refreshReports" onAction="#refresh" styleClass="secondary-button" text="Refresh" accessibleText="Refresh report">
+            <graphic><Icon name="refresh"/></graphic>
+            <tooltip><Tooltip text="Refresh report (F5)"/></tooltip>
+        </Button>
+    </HBox>
+    <VBox styleClass="management-body" minWidth="0" minHeight="0" VBox.vgrow="ALWAYS">
+        <HBox fx:id="reportTabs" styleClass="report-tabs" minHeight="-Infinity">
+            <Button fx:id="occupancyTab" text="Event Occupancy"/>
+            <Button fx:id="registrationsTab" text="Attendee Registrations"/>
+            <Button fx:id="venuesTab" text="Venue Utilization"/>
+            <Button fx:id="categoriesTab" text="Category Analysis"/>
+        </HBox>
+        <StackPane fx:id="reportHost" VBox.vgrow="ALWAYS" minHeight="0" minWidth="0"/>
+    </VBox>
+</VBox>

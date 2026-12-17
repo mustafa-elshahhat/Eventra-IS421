@@ -1,0 +1,101 @@
+/* Event details */
+.event-row { -fx-cursor: hand; }
+.event-row:hover { -fx-background-color: -app; }
+.full-tag, .management-table .full-tag {
+    -fx-text-fill: -warning; -fx-background-color: -warning-bg;
+    -fx-background-radius: 4; -fx-padding: 0.14em 0.38em;
+    -fx-font-family: "Inter SemiBold"; -fx-font-size: 0.82em;
+}
+.details-nav {
+    -fx-padding: 1.45em 2.1em 0 2.1em; -fx-spacing: 0.85em; -fx-min-height: 4.1em;
+}
+.quiet { -fx-font-family: "Inter Medium"; -fx-padding: 0.6em; }
+.quiet:hover { -fx-background-color: -cancelled-bg; }
+.details-body { -fx-padding: 1.4em 2.1em 1.55em 2.1em; }
+.detail-labels { -fx-spacing: 1em; }
+.detail-labels .icon, .detail-line .icon, .form-section .icon {
+    -fx-pref-width: 1.24em; -fx-pref-height: 1.24em;
+}
+.details-body .page-title { -fx-padding: 0.35em 0 0.2em 0; }
+.description-text { -fx-text-fill: -secondary; -fx-padding: 0 0 1.45em 0; -fx-line-spacing: 2; }
+.overview { -fx-border-color: -line; -fx-border-width: 1 0; -fx-padding: 1.35em 0; }
+.schedule-panel { -fx-spacing: 1.05em; -fx-padding: 0 1.35em 0 0; }
+.detail-line { -fx-spacing: 0.85em; }
+.field-name { -fx-text-fill: -secondary; -fx-min-width: 4.8em; }
+.seat-panel { -fx-border-width: 0 0 0 1; -fx-border-color: -line; -fx-padding: 0 0 0 2em; -fx-spacing: 0.68em; }
+.seat-panel .capacity-bar { -fx-pref-height: 0.66em; }
+.detail-number { -fx-font-family: "Inter SemiBold"; }
+.meter-value { -fx-font-size: 1.48em; -fx-font-family: "Inter Bold"; -fx-text-fill: -primary; }
+.roster-heading { -fx-spacing: 0.72em; -fx-padding: 1.38em 0 0.92em 0; }
+.roster .table-cell { -fx-text-fill: -ink; }
+.roster .table-row-cell:filled .table-cell { -fx-font-size: 0.97em; }
+.management-table.roster { -fx-fixed-cell-size: 3em; }
+.shell:compact .details-nav { -fx-padding: 1em 1.3em 0 1.3em; -fx-spacing: 0.45em; }
+.shell:compact .details-body { -fx-padding: 1.1em 1.3em; }
+.shell:compact .seat-panel { -fx-padding: 0 0 0 1.2em; }
+.shell:short .overview { -fx-padding: 0.9em 0; }
+
+/* One fixed action area, with only the fields scrolling. */
+.drawer {
+    -fx-background-color: -surface; -fx-pref-width: 39em; -fx-max-width: 39em;
+    -fx-border-color: -line; -fx-border-width: 0 0 0 1;
+}
+.drawer-header, .drawer-footer { -fx-padding: 1.15em 1.85em; -fx-border-color: -line; }
+.drawer-header { -fx-border-width: 0 0 1 0; }
+.drawer-header .heading { -fx-font-size: 1.5em; }
+.drawer-footer { -fx-border-width: 1 0 0 0; -fx-spacing: 0.65em; }
+.form-actions { -fx-spacing: 0.75em; }
+.fields { -fx-padding: 1.42em 1.85em; -fx-spacing: 1.05em; }
+.field-grid { -fx-hgap: 1em; -fx-vgap: 0.38em; }
+.field { -fx-spacing: 0.45em; }
+.field .label, .form-section .label { -fx-font-family: "Inter Medium"; -fx-font-size: 0.95em; }
+.field .helper, .form-section .helper {
+    -fx-font-family: "Inter"; -fx-font-size: 0.88em; -fx-text-fill: -secondary;
+}
+.form-section { -fx-border-width: 1 0 0 0; -fx-border-color: -line; -fx-padding: 1.08em 0 0 0; -fx-spacing: 0.58em; }
+.form-section .label { -fx-font-family: "Inter SemiBold"; -fx-font-size: 1.07em; }
+.form-section .outline { -fx-stroke: -primary; }
+.fields .text-input {
+    -fx-text-fill: -ink; -fx-prompt-text-fill: -muted; -fx-highlight-fill: -primary;
+    -fx-font-size: 0.96em; -fx-background-color: -surface; -fx-background-insets: 0;
+}
+.fields .field > .text-field, .fields .text-area {
+    -fx-border-color: -strong-line; -fx-background-radius: 6; -fx-border-radius: 6;
+    -fx-padding: 0 0.85em; -fx-pref-height: 2.74em;
+}
+.fields .combo-box, .fields .date-picker { -fx-border-color: -strong-line; }
+.fields .date-picker > .text-field { -fx-padding: 0 0 0 0.82em; -fx-background-color: transparent; }
+.fields .combo-box > .list-cell:empty { -fx-text-fill: -muted; }
+.fields .text-area { -fx-pref-height: 5.25em; -fx-padding: 2; }
+.fields .text-area .content { -fx-background-color: -surface; -fx-padding: 0.55em 0.68em; }
+.fields .field > .text-field:focused, .fields .text-area:focused, .fields .date-picker:focused,
+.fields .combo-box:focused { -fx-border-color: -primary; -fx-effect: dropshadow(gaussian, rgba(15,118,110,0.14), 4, 0.55, 0, 0); }
+.fields .field > .text-field:invalid, .fields .text-area:invalid, .fields .date-picker:invalid,
+.fields .combo-box:invalid { -fx-border-color: -cancelled; }
+.field-error, .field .field-error { -fx-text-fill: -cancelled; -fx-font-size: 0.88em; -fx-font-family: "Inter"; }
+.guidance { -fx-text-fill: -warning; -fx-background-color: -warning-bg; -fx-padding: 1em; -fx-background-radius: 6; }
+.shell:wide .fields { -fx-padding: 1.75em 1.85em; -fx-spacing: 1.5em; }
+.shell:wide .fields .text-area { -fx-pref-height: 7em; }
+.shell:short .drawer-header, .shell:short .drawer-footer { -fx-padding: 0.82em 1.6em; }
+.shell:short .fields { -fx-padding: 1.2em 1.6em; -fx-spacing: 0.88em; }
+/* The scrim supplies the dimming while the underlying controls are inert. */
+#workspace:disabled .label, #workspace:disabled .scroll-pane, #workspace:disabled .table-view,
+#workspace:disabled .text-input, #workspace:disabled .combo-box, #workspace:disabled .button,
+#workspace:disabled .progress-bar { -fx-opacity: 1; }
+#workspace:disabled .nav { -fx-opacity: 0.72; }
+#workspace:disabled .nav.active { -fx-opacity: 1; }
+.drawer .fields:disabled .guidance { -fx-opacity: 1; }
+.fields:disabled .label, .fields:disabled .text-input, .fields:disabled .combo-box,
+.fields:disabled .date-picker, .fields:disabled .scroll-pane, .fields:disabled .combo-box > .list-cell { -fx-opacity: 1; }
+.fields:disabled .field > .text-field, .fields:disabled .text-area, .fields:disabled .combo-box,
+.fields:disabled .date-picker, .fields:disabled .text-area .content { -fx-background-color: -app; }
+.fields:disabled .text-input, .fields:disabled .combo-box > .list-cell { -fx-prompt-text-fill: -secondary; -fx-text-fill: -secondary; }
+.closed-label { -fx-text-fill: -cancelled; -fx-font-family: "Inter Medium"; }
+.modal.compare-modal { -fx-pref-width: 42em; }
+.compare { -fx-padding: 1em; -fx-background-color: -app; -fx-background-radius: 6; }
+.compare > .label { -fx-font-size: 0.94em; -fx-text-fill: -secondary; }
+.compare > .label:first-child { -fx-font-family: "Inter SemiBold"; }
+.compare.proposed { -fx-background-color: -primary-subtle; }
+.compare.proposed > .label { -fx-text-fill: -primary-hover; -fx-font-family: "Inter SemiBold"; }
+#feedback { -fx-translate-y: 1.38em; -fx-translate-x: 5em; -fx-font-size: 0.94em; }
+.shell:compact #feedback { -fx-translate-x: 3em; -fx-translate-y: 1em; }

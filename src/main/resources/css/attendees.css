@@ -1,0 +1,25 @@
+/* Attendee directory and contact information */
+.people-filters #registrationFilter, .shell:compact .people-filters #registrationFilter { -fx-pref-width: 14.6em; }
+.people-filters .search-box { -fx-pref-width: 27em; }
+.people-table .table-cell { -fx-text-fill: -ink; -fx-font-size: 0.97em; }
+.people-table .person-name { -fx-font-family: "Inter SemiBold"; -fx-font-size: 1em; }
+.people-table .missing { -fx-text-fill: -muted; }
+.people-table .registration-total, .people-table .registration-total .label { -fx-alignment: center; }
+.contacts { -fx-hgap: 1.8em; -fx-vgap: 0.6em; -fx-padding: 0.45em 0 1.65em 0; }
+.contacts .icon { -fx-pref-width: 1.25em; -fx-pref-height: 1.25em; }
+.contacts .label { -fx-graphic-text-gap: 0.6em; }
+.person-metrics { -fx-padding: 1.3em 0; }
+.person-metrics .value { -fx-font-size: 1.85em; }
+.history-help { -fx-text-fill: -secondary; }
+.history-help:hover { -fx-background-color: -app; }
+.contact-drawer { -fx-pref-width: 33em; -fx-max-width: 33em; }
+.contact-drawer .fields { -fx-spacing: 2.2em; -fx-padding: 2.25em 1.9em; }
+.contact-drawer .field { -fx-spacing: 0.65em; }
+.contact-drawer .field > .text-field { -fx-pref-height: 3em; }
+.shell:wide .contact-drawer .fields { -fx-spacing: 2.65em; -fx-padding: 2.6em 2em; }
+.shell:short .contact-drawer .fields { -fx-spacing: 1.35em; -fx-padding: 1.5em; }
+.history .link { -fx-alignment: center-left; }
+.contact-drawer .drawer-footer { -fx-padding: 1.35em 1.85em; }
+.contact-drawer .field .label { -fx-font-size: 1em; }
+.contact-drawer .field .helper { -fx-font-size: 0.9em; }
+.contact-drawer .field .field-error { -fx-font-size: 0.9em; }

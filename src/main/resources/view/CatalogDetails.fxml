@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import com.eventra.controller.Icon?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:id="catalogProfile" styleClass="management" minHeight="0" minWidth="0"
+      fx:controller="com.eventra.controller.CatalogDetailsController">
+    <HBox styleClass="details-nav" minHeight="-Infinity" alignment="CENTER_LEFT">
+        <Button fx:id="recordBack" styleClass="link" onAction="#back">
+            <graphic><Icon name="back"/></graphic>
+        </Button>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="deleteRecord" styleClass="quiet" onAction="#remove"/>
+        <Button fx:id="editRecord" styleClass="secondary-button" onAction="#edit">
+            <graphic><Icon name="pencil"/></graphic>
+        </Button>
+        <Button fx:id="createHere" text="Create event" styleClass="primary" onAction="#create"><graphic><Icon name="plus"/></graphic></Button>
+    </HBox>
+    <StackPane VBox.vgrow="ALWAYS" minHeight="0" minWidth="0">
+        <ScrollPane fx:id="catalogScroll" fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER">
+            <VBox styleClass="details-body" minHeight="-Infinity" minWidth="0">
+                <Label fx:id="detailName" styleClass="page-title" wrapText="true" minWidth="0"/>
+                <Label fx:id="detailText" styleClass="metadata,catalog-description" minWidth="0" wrapText="true"/>
+                <GridPane styleClass="metrics,person-metrics">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="34"/>
+                        <ColumnConstraints percentWidth="33"/>
+                        <ColumnConstraints percentWidth="33"/>
+                    </columnConstraints>
+                    <VBox styleClass="kpi">
+                        <Label fx:id="firstMetric" styleClass="metric-name"/>
+                        <Label fx:id="firstNumber" styleClass="value"/>
+                    </VBox>
+                    <VBox GridPane.columnIndex="1" styleClass="kpi,divided">
+                        <Label text="Total events" styleClass="metric-name"/>
+                        <Label fx:id="totalEvents" styleClass="value"/>
+                    </VBox>
+                    <VBox GridPane.columnIndex="2" styleClass="kpi,divided">
+                        <Label text="Upcoming events" styleClass="metric-name"/>
+                        <Label fx:id="upcomingEvents" styleClass="value"/>
+                    </VBox>
+                </GridPane>
+                <HBox fx:id="nextBox" styleClass="next-event" alignment="CENTER_LEFT" spacing="12">
+                    <Label text="Next event" styleClass="metadata" minWidth="-Infinity"/>
+                    <Button fx:id="nextEvent" styleClass="link" minWidth="0"/>
+                    <Label fx:id="nextDate" styleClass="metadata" minWidth="-Infinity"/>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" styleClass="roster-heading">
+                    <Label fx:id="scheduleTitle" styleClass="heading"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="eventState" styleClass="filter" accessibleText="Filter related events by status"/>
+                </HBox>
+                <TableView fx:id="scheduleTable" accessibleText="Related events. Press Enter to open event details."
+                           styleClass="management-table,history" minHeight="176" prefHeight="235" VBox.vgrow="ALWAYS">
+                    <placeholder><Label text="No events to show" styleClass="metadata"/></placeholder>
+                </TableView>
+            </VBox>
+        </ScrollPane>
+        <VBox fx:id="profileState" styleClass="state" alignment="CENTER">
+            <ProgressIndicator fx:id="profileBusy" maxWidth="26" maxHeight="26"/>
+            <Label fx:id="profileMessage" styleClass="metadata"/>
+            <Button fx:id="retryProfile" text="Retry" styleClass="secondary-button" onAction="#refresh"/>
+        </VBox>
+    </StackPane>
+</VBox>

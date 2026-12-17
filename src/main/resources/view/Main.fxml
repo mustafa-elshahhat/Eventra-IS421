@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import com.eventra.controller.Icon?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:id="shell" styleClass="shell"
+            fx:controller="com.eventra.controller.MainController">
+  <BorderPane fx:id="workspace">
+    <left>
+        <ScrollPane fitToWidth="true" fitToHeight="true" minWidth="-Infinity" hbarPolicy="NEVER" styleClass="rail">
+        <VBox styleClass="sidebar" minHeight="-Infinity">
+            <HBox styleClass="brand" alignment="CENTER_LEFT">
+                <Icon name="mark" styleClass="logo"/>
+                <Label text="Eventra" styleClass="wordmark"/>
+            </HBox>
+            <Button text="Dashboard" styleClass="nav" fx:id="dashboardButton" onAction="#showDashboard" accessibleHelp="Refresh dashboard (F5)">
+                <graphic><Icon name="house"/></graphic>
+            </Button>
+            <Label text="M&#x200A;A&#x200A;N&#x200A;A&#x200A;G&#x200A;E&#x200A;M&#x200A;E&#x200A;N&#x200A;T" styleClass="group-label"/>
+            <Button text="Events" fx:id="eventsButton" styleClass="nav" onAction="#showEvents">
+                <graphic><Icon name="calendar"/></graphic>
+            </Button>
+            <Button fx:id="attendeesButton" text="Attendees" styleClass="nav" onAction="#showAttendees">
+                <graphic><Icon name="users"/></graphic>
+            </Button>
+            <Button text="Registrations" styleClass="nav" fx:id="registrationsButton" onAction="#showRegistrations">
+                <graphic><Icon name="clipboard-list"/></graphic>
+            </Button>
+            <Label text="O&#x200A;R&#x200A;G&#x200A;A&#x200A;N&#x200A;I&#x200A;Z&#x200A;A&#x200A;T&#x200A;I&#x200A;O&#x200A;N" styleClass="group-label"/>
+            <Button fx:id="venuesButton" text="Venues" styleClass="nav" onAction="#showVenues">
+                <graphic><Icon name="map-pin"/></graphic>
+            </Button>
+            <Button fx:id="categoriesButton" text="Categories" styleClass="nav" onAction="#showCategories">
+                <graphic><Icon name="tag"/></graphic>
+            </Button>
+            <Label text="I&#x200A;N&#x200A;S&#x200A;I&#x200A;G&#x200A;H&#x200A;T&#x200A;S" styleClass="group-label"/>
+            <Button text="Reports" styleClass="nav" fx:id="reportsButton" onAction="#showReports">
+                <graphic><Icon name="chart-no-axes-column"/></graphic>
+            </Button>
+            <Region VBox.vgrow="ALWAYS" minHeight="12"/>
+            <Button text="About Eventra" styleClass="nav" fx:id="aboutButton" onAction="#showAbout">
+                <graphic><Icon name="info"/></graphic>
+            </Button>
+        </VBox>
+        </ScrollPane>
+    </left>
+    <center><StackPane fx:id="content" minWidth="0" styleClass="surface"/></center>
+  </BorderPane>
+</StackPane>

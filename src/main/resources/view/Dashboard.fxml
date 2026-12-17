@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import com.eventra.controller.Icon?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.eventra.controller.DashboardController"
+      styleClass="dashboard" minWidth="0">
+    <HBox styleClass="page-header" alignment="CENTER_LEFT" minHeight="-Infinity">
+        <Label text="Dashboard" styleClass="page-title"/>
+        <Label fx:id="metricHelp" text="¹ Total events excludes cancelled events." styleClass="metadata" wrapText="true" minWidth="0"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="createEvent" text="Create event" styleClass="primary">
+            <graphic><Icon name="plus"/></graphic>
+        </Button>
+    </HBox>
+    <StackPane VBox.vgrow="ALWAYS" minHeight="0">
+        <ScrollPane fx:id="scroll" fitToWidth="true" hbarPolicy="NEVER" visible="false">
+          <VBox styleClass="body">
+            <GridPane fx:id="metrics" styleClass="metrics">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="24"/>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="24"/>
+                    <ColumnConstraints percentWidth="27"/>
+                </columnConstraints>
+                <VBox styleClass="kpi" GridPane.columnIndex="0">
+                    <Label fx:id="totalCaption" text="Total events¹" styleClass="metric-name" minWidth="0"
+                           accessibleHelp="Excludes cancelled events." focusTraversable="true">
+                        <tooltip><Tooltip text="Excludes cancelled events."/></tooltip>
+                    </Label>
+                    <Label fx:id="total" styleClass="value"/>
+                </VBox>
+                <VBox styleClass="kpi,divided" GridPane.columnIndex="1">
+                    <Label text="Upcoming events" styleClass="metric-name" minWidth="0"/>
+                    <Label fx:id="upcoming" styleClass="value"/>
+                </VBox>
+                <VBox styleClass="kpi,divided" GridPane.columnIndex="2" fx:id="thirdMetric">
+                    <Label text="Attendees" styleClass="metric-name" minWidth="0"/>
+                    <Label fx:id="attendees" styleClass="value"/>
+                </VBox>
+                <VBox styleClass="kpi,divided" GridPane.columnIndex="3">
+                    <Label text="Upcoming registrations" styleClass="metric-name" minWidth="0"/>
+                    <Label fx:id="registrations" styleClass="value"/>
+                </VBox>
+            </GridPane>
+            <GridPane fx:id="top" styleClass="section,top">
+                <columnConstraints>
+                <ColumnConstraints percentWidth="60"/>
+                <ColumnConstraints percentWidth="40"/>
+            </columnConstraints>
+                <VBox styleClass="left-section" minWidth="0">
+                    <HBox styleClass="section-heading" alignment="CENTER_LEFT">
+                        <Label text="Upcoming events" styleClass="heading"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="View all events" fx:id="viewEvents" styleClass="link" contentDisplay="RIGHT">
+                            <graphic><Icon name="arrow-right"/></graphic>
+                        </Button>
+                    </HBox>
+                    <VBox fx:id="eventRows"/>
+                </VBox>
+                <VBox fx:id="capacityPanel" styleClass="right-section" GridPane.columnIndex="1" minWidth="0">
+                    <Label text="Capacity overview" styleClass="heading"/>
+                    <Label text="Upcoming events" styleClass="caption"/>
+                    <HBox fx:id="occupancyLine" styleClass="occupancy" alignment="BASELINE_LEFT">
+                        <Label fx:id="percentage" styleClass="percent"/>
+                        <Label text="occupied" styleClass="secondary"/>
+                    </HBox>
+                    <ProgressBar fx:id="capacityBar" styleClass="capacity-bar" maxWidth="Infinity" progress="0"/>
+                    <Label fx:id="booked" styleClass="secondary,booked"/>
+                    <Label fx:id="available" styleClass="secondary,available"/>
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <HBox fx:id="warning" styleClass="warning" alignment="CENTER_LEFT">
+                        <Icon name="triangle-alert"/>
+                        <Label fx:id="warningText"/>
+                    </HBox>
+                </VBox>
+            </GridPane>
+            <GridPane fx:id="bottom" styleClass="section,bottom">
+                <columnConstraints>
+                <ColumnConstraints percentWidth="60"/>
+                <ColumnConstraints percentWidth="40"/>
+            </columnConstraints>
+                <VBox styleClass="left-section" minWidth="0">
+                    <HBox styleClass="section-heading" alignment="CENTER_LEFT">
+                        <Label text="Recent registrations" styleClass="heading"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="View all" fx:id="viewRegistrations" styleClass="link" contentDisplay="RIGHT">
+                            <graphic><Icon name="arrow-right"/></graphic>
+                        </Button>
+                    </HBox>
+                    <VBox fx:id="recentRows"/>
+                </VBox>
+                <VBox fx:id="categoryPanel" styleClass="right-section" GridPane.columnIndex="1" minWidth="0">
+                    <HBox styleClass="section-heading" alignment="CENTER_LEFT">
+                        <Label text="Upcoming events by category" wrapText="true" styleClass="heading"/>
+                    </HBox>
+                    <VBox fx:id="categoryRows"/>
+                </VBox>
+            </GridPane>
+          </VBox>
+        </ScrollPane>
+        <VBox fx:id="state" styleClass="state" alignment="CENTER">
+            <ProgressIndicator fx:id="spinner" maxWidth="32" maxHeight="32"/>
+            <Label fx:id="message" text="Loading dashboard…" styleClass="secondary"/>
+            <Button fx:id="retry" text="Retry" onAction="#retry" styleClass="primary" visible="false"/>
+        </VBox>
+    </StackPane>
+</VBox>
